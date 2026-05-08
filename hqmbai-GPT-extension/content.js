@@ -547,7 +547,7 @@ function createPanel() {
         <button class="btn-file" id="haoqi-show-location">保存位置</button>
       </div>
       <div class="row-grid">
-        <button class="btn-danger" id="haoqi-pause">暂停自动</button>
+        <button class="btn-danger" id="haoqi-contact-update">联系更新</button>
         <button class="btn-file" id="haoqi-manual-split">手动切分</button>
         <button class="btn-file" id="haoqi-settings">设置</button>
       </div>
@@ -582,7 +582,7 @@ function createPanel() {
     status: panel.querySelector('#haoqi-status'),
     autoToggle: panel.querySelector('#haoqi-auto-toggle'),
     autoStatus: panel.querySelector('#haoqi-auto-status'),
-    pauseBtn: panel.querySelector('#haoqi-pause'),
+    contactBtn: panel.querySelector('#haoqi-contact-update'),
     saveBtn: panel.querySelector('#haoqi-save-now'),
     archiveBtn: panel.querySelector('#haoqi-archive-now'),
     renameBtn: panel.querySelector('#haoqi-rename'),
@@ -603,7 +603,9 @@ function createPanel() {
   panel.querySelector('#haoqi-save-now').addEventListener('click', () => handleRuntimeAction({ type: 'SAVE_NOW' }));
   panel.querySelector('#haoqi-archive-now').addEventListener('click', () => handleRuntimeAction({ type: 'ARCHIVE_NOW' }));
   panel.querySelector('#haoqi-show-location').addEventListener('click', () => showLocationAlert());
-  panel.querySelector('#haoqi-pause').addEventListener('click', () => handleRuntimeAction({ type: 'TOGGLE_PAUSE_TAB' }));
+  panel.querySelector('#haoqi-contact-update').addEventListener('click', () => {
+    window.open('https://dcnhigwbreiu.feishu.cn/wiki/VdXfwnaCViCYumkNb7oc4ZbxnKd', '_blank', 'noopener,noreferrer');
+  });
   panel.querySelector('#haoqi-manual-split').addEventListener('click', async () => {
     await handleRuntimeAction({ type: 'MANUAL_SPLIT' });
     routeSessionSeed = generateId();
@@ -711,8 +713,6 @@ function updatePanelFromRuntime() {
   panelElements.autoStatus.textContent = folder.configured
     ? (tabState.mhtmlStatus || '准备中')
     : '请先在设置中选择自定义保存目录';
-  panelElements.pauseBtn.textContent = tabState.autoPaused ? '恢复自动' : '暂停自动';
-
   const canOperate = !!settings.enabled && !!tabState.routeEnabled && !!folder.configured && !!tabState.canSave;
   panelElements.saveBtn.disabled = !canOperate;
   panelElements.archiveBtn.disabled = !canOperate;
@@ -720,7 +720,7 @@ function updatePanelFromRuntime() {
   panelElements.exportMdBtn.disabled = !canOperate;
   panelElements.exportJsonBtn.disabled = !canOperate;
   panelElements.splitBtn.disabled = !tabState.routeEnabled;
-  panelElements.pauseBtn.disabled = !tabState.routeEnabled;
+  panelElements.contactBtn.disabled = false;
 
   panelElements.convBox.dataset.tone = currentIdentity?.temporary ? 'accent' : currentIdentity?.blank ? 'warning' : 'warning';
   panelElements.webBox.dataset.tone = folder.configured ? 'info' : 'warning';

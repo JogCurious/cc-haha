@@ -84,6 +84,15 @@ body {
   word-break: break-word;
 }
 
+.link {
+  color: #7dd3fc;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
 .paths {
   display: grid;
   gap: 4px;

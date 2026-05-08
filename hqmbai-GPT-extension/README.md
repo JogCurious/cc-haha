@@ -10,6 +10,11 @@
 - 非临时聊天输入与发送时的隐私提醒
 - 工具栏弹窗设置与自定义目录绑定
 
+## 联系方式
+
+- QQ：`3789299667`
+- 更新页：[飞书页面](https://dcnhigwbreiu.feishu.cn/wiki/VdXfwnaCViCYumkNb7oc4ZbxnKd)
+
 ## 保存目录
 
 第一次使用时，请在扩展弹窗里点击“选择保存目录”。
@@ -44,7 +49,7 @@
    - Edge: `edge://extensions/`
 3. 打开右上角“开发者模式”
 4. 点击“加载已解压的扩展程序”
-5. 选择当前这个 [chatgpt-mhtml-extension](E:\Codex\GPT网页聊天实时备份\chatgpt-mhtml-extension) 目录
+5. 选择当前这个扩展目录
 6. 打开 ChatGPT 聊天页
 7. 在扩展弹窗里先选择保存目录，再开启自动保存
 
